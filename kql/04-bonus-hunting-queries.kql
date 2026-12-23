@@ -1,0 +1,44 @@
+// =====================================================================
+// Bonus hunting queries - extra practice once the lab is running
+// Run in Microsoft Sentinel -> Logs
+// =====================================================================
+
+// Top 10 attacker IPs with their location
+let GeoIPDB_FULL = _GetWatchlist("geoip");
+SecurityEvent
+| where EventID == 4625
+| where IpAddress != "-"
+| evaluate ipv4_lookup(GeoIPDB_FULL, IpAddress, network)
+| summarize Attempts = count() by IpAddress, cityname, countryname
+| top 10 by Attempts desc
+
+// -------------------------------------------------------------------
+// Successful logons (did anyone actually get in?)  Event 4624
+// SecurityEvent
+// | where EventID == 4624
+// | project TimeGenerated, Account, IpAddress, LogonType
+// | sort by TimeGenerated desc
+
+// -------------------------------------------------------------------
+// Failed vs successful logons over time (is the brute force working?)
+// SecurityEvent
+// | where EventID in (4624, 4625)
+// | summarize count() by EventID, bin(TimeGenerated, 1h)
+// | render timechart
+
+// -------------------------------------------------------------------
+// Accounts targeted the most, with how many distinct source IPs tried them
+// SecurityEvent
+// | where EventID == 4625
+// | summarize Attempts = count(), Sources = dcount(IpAddress) by Account
+// | sort by Attempts desc
+
+// -------------------------------------------------------------------
+// Countries attacking you, ranked
+// let GeoIPDB_FULL = _GetWatchlist("geoip");
+// SecurityEvent
+// | where EventID == 4625
+// | where IpAddress != "-"
+// | evaluate ipv4_lookup(GeoIPDB_FULL, IpAddress, network)
+// | summarize Attempts = count() by countryname
+// | sort by Attempts desc

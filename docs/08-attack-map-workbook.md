@@ -1,0 +1,33 @@
+# 8. Build the attack-map Workbook
+
+A **Workbook** is Sentinel's dashboard tool. We import a ready-made workbook that runs the
+attack-map query and draws the world map. The file is
+[`../workbook/attack-map-workbook.json`](../workbook/attack-map-workbook.json).
+
+## Import the workbook
+1. Microsoft Sentinel -> `law-sentinel-lab` -> **Workbooks**.
+2. **+ Add workbook** (creates a blank one) -> click **Edit** -> then the
+   **Advanced Editor** button (the `</>` icon in the toolbar).
+3. Delete everything in the editor, paste the entire contents of
+   `workbook/attack-map-workbook.json`, and click **Apply**.
+4. Click **Done Editing**, then **Save** (give it a name like `Honeypot Attack Map` and pick
+   `rg-sentinel-lab` / your region).
+
+## What you should see
+- A **world map** with bubbles at each attacker location. Bigger / redder bubbles = more
+  failed logons from that spot.
+- A **bar chart** of failed logons by country underneath.
+
+If the map is empty:
+- Confirm the **watchlist alias is exactly `geoip`** and its search key is `network`.
+- Confirm you actually have 4625 events: run `SecurityEvent | where EventID == 4625 | count`.
+- Give attackers time, a freshly exposed VM may take 30-120 minutes to start getting hit.
+- Widen the workbook's **Time Range** (top of the workbook) to Last 24 hours.
+
+## Make it yours (portfolio)
+- Let it run a few hours, then take a screenshot of the populated map and save it in
+  [`../screenshots`](../screenshots).
+- Add a short findings note to the main README: how many attempts, how many countries, the
+  top source countries, and the most-sprayed usernames.
+
+Next: [9. Clean up so you are not charged](09-cleanup-to-avoid-charges.md)

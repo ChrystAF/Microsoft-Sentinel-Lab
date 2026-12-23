@@ -1,0 +1,14 @@
+# The full GeoIP dataset is multi-megabyte - keep it local, do not commit.
+watchlist/geoip-summarized.csv
+*.mmdb
+
+# Never commit secrets (VM passwords, connection strings, tenant/subscription IDs)
+*.env
+secrets*
+credentials*
+
+# OS / editor cruft
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/

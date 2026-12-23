@@ -1,0 +1,47 @@
+# 6. Detect failed logons with KQL (Event 4625)
+
+With logs flowing, you can hunt. Every failed sign-in on Windows is **Event ID 4625**, and
+the attacker's source IP is in the `IpAddress` column. KQL (Kusto Query Language) is how you
+search Sentinel.
+
+Run these in **Microsoft Sentinel -> Logs**. The query files are in [`../kql`](../kql).
+
+## All failed logons, newest first
+```kusto
+SecurityEvent
+| where EventID == 4625
+| project TimeGenerated, Account, Computer, IpAddress, LogonType, Activity
+| sort by TimeGenerated desc
+```
+`IpAddress` is who tried; `Account` is the username they guessed. On an exposed RDP host you
+will see usernames like `administrator`, `admin`, `test`, `user`, `sql` sprayed from many IPs.
+
+## Count attempts per attacker IP (find the noisiest sources)
+```kusto
+SecurityEvent
+| where EventID == 4625
+| summarize Attempts = count() by IpAddress
+| sort by Attempts desc
+```
+
+## Which usernames are being sprayed
+```kusto
+SecurityEvent
+| where EventID == 4625
+| summarize Attempts = count() by Account
+| sort by Attempts desc
+```
+
+## Attempts over time (see the brute-force waves)
+```kusto
+SecurityEvent
+| where EventID == 4625
+| summarize Attempts = count() by bin(TimeGenerated, 1h)
+| render timechart
+```
+
+> If `IpAddress` shows `-` on some rows, those are local/non-network logons; the RDP
+> brute-force attempts (LogonType 3 and 10) carry the real public source IP, which is what we
+> map next.
+
+Next: [7. GeoIP watchlist and enrichment](07-geoip-watchlist.md)

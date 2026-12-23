@@ -1,0 +1,41 @@
+# 5. Connect Windows Security Events (Azure Monitor Agent + DCR)
+
+Now we forward the honeypot's **Windows Security log** (where the failed logons land) into the
+Sentinel workspace. The modern way is the **Azure Monitor Agent (AMA)** driven by a **Data
+Collection Rule (DCR)**, set up through the **Windows Security Events via AMA** data connector.
+
+## 5a. Install the Windows Security Events solution
+1. Azure portal -> **Microsoft Sentinel** -> select `law-sentinel-lab`.
+2. Left menu -> **Content hub**.
+3. Search **Windows Security Events** -> select it -> **Install**.
+
+## 5b. Open the connector and create a Data Collection Rule
+1. Left menu -> **Data connectors**.
+2. Search and open **Windows Security Events via AMA** -> **Open connector page**.
+3. Click **+ Create data collection rule**.
+   - **Rule name**: `dcr-windows-security-events`.
+   - **Resource group**: `rg-sentinel-lab`.
+4. **Resources** tab: **+ Add resource(s)** -> select your **honeypot-vm** -> Apply.
+   - This is what installs the Azure Monitor Agent onto the VM automatically.
+5. **Collect** tab: choose **All Security Events** (so every logon event, including the 4625
+   failures, is collected).
+6. **Review + Create** -> **Create**.
+
+## 5c. Wait for data, then confirm it is flowing
+The agent needs a few minutes to deploy and start sending. Then check in **Logs**:
+
+1. Microsoft Sentinel -> `law-sentinel-lab` -> **Logs**.
+2. Run:
+   ```kusto
+   SecurityEvent
+   | summarize count() by EventID
+   | sort by count_ desc
+   ```
+3. You should see rows appear. Once attackers are hitting RDP you will see **EventID 4625**
+   (failed logon) climbing. If you see nothing after ~15 minutes, confirm the VM is running,
+   the firewall is off, and the DCR lists the VM under Resources.
+
+> The logs land in the **`SecurityEvent`** table. That table name is what all the KQL in this
+> repo queries.
+
+Next: [6. Detect failed logons with KQL](06-detect-failed-logons-kql.md)

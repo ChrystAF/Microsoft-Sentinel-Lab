@@ -1,0 +1,29 @@
+// =====================================================================
+// Failed logons (Event 4625) on the honeypot - core detection queries
+// Run in: Microsoft Sentinel -> Logs
+// Table: SecurityEvent  |  Key event: 4625 (an account failed to log on)
+// =====================================================================
+
+// 1) All failed logons, newest first
+SecurityEvent
+| where EventID == 4625
+| project TimeGenerated, Account, Computer, IpAddress, LogonType, Activity
+| sort by TimeGenerated desc
+
+// 2) Attempts per attacker IP (noisiest sources first)
+// SecurityEvent
+// | where EventID == 4625
+// | summarize Attempts = count() by IpAddress
+// | sort by Attempts desc
+
+// 3) Usernames being sprayed
+// SecurityEvent
+// | where EventID == 4625
+// | summarize Attempts = count() by Account
+// | sort by Attempts desc
+
+// 4) Brute-force waves over time
+// SecurityEvent
+// | where EventID == 4625
+// | summarize Attempts = count() by bin(TimeGenerated, 1h)
+// | render timechart

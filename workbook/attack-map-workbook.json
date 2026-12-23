@@ -1,0 +1,63 @@
+{
+  "version": "Notebook/1.0",
+  "items": [
+    {
+      "type": 1,
+      "content": {
+        "json": "## Honeypot Attack Map\nFailed RDP logons (Windows Event 4625) against the exposed honeypot VM, plotted by the attacker's source location. Bubble size and heat = number of failed attempts from that location.\n\n> Requires a Sentinel Watchlist with alias **geoip** (search key `network`). See the lab docs."
+      },
+      "name": "title"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "let GeoIPDB_FULL = _GetWatchlist(\"geoip\");\nlet WindowsEvents = SecurityEvent\n    | where EventID == 4625\n    | where IpAddress != \"-\"\n    | order by TimeGenerated desc\n    | evaluate ipv4_lookup(GeoIPDB_FULL, IpAddress, network);\nWindowsEvents\n| summarize FailureCount = count() by IpAddress, latitude, longitude, cityname, countryname\n| project FailureCount, AttackerIp = IpAddress, latitude, longitude, friendly_location = strcat(cityname, \" (\", countryname, \")\")",
+        "size": 3,
+        "timeContext": {
+          "durationMs": 86400000
+        },
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces",
+        "visualization": "map",
+        "mapSettings": {
+          "locInfo": "LatLong",
+          "latitude": "latitude",
+          "longitude": "longitude",
+          "sizeSettings": "FailureCount",
+          "sizeAggregation": "Sum",
+          "labelSettings": "friendly_location",
+          "legendMetric": "FailureCount",
+          "legendAggregation": "Sum",
+          "minSize": 5,
+          "maxSize": 30,
+          "itemColorSettings": {
+            "nodeColorField": "FailureCount",
+            "colorAggregation": "Sum",
+            "type": "heatmap",
+            "heatmapPalette": "greenRed"
+          }
+        }
+      },
+      "name": "attack-map"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "let GeoIPDB_FULL = _GetWatchlist(\"geoip\");\nSecurityEvent\n| where EventID == 4625\n| where IpAddress != \"-\"\n| evaluate ipv4_lookup(GeoIPDB_FULL, IpAddress, network)\n| summarize FailureCount = count() by Country = countryname\n| sort by FailureCount desc",
+        "size": 1,
+        "title": "Failed logons by country",
+        "timeContext": {
+          "durationMs": 86400000
+        },
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces",
+        "visualization": "barchart"
+      },
+      "name": "by-country"
+    }
+  ],
+  "fallbackResourceIds": [],
+  "$schema": "https://github.com/Microsoft/Application-Insights-Workbooks/blob/master/schema/workbook.json"
+}
