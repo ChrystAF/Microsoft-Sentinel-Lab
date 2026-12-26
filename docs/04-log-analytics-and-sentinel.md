@@ -17,6 +17,8 @@ turn Sentinel on over it.
 2. Select your workspace **law-sentinel-lab** from the list -> **Add**.
 3. Sentinel is now enabled on that workspace.
 
+![Microsoft Sentinel overview on the law-sentinel-lab workspace](../screenshots/04-sentinel-enabled.png)
+
 > **Free trial:** the first time you enable Sentinel on a workspace, the **free trial**
 > starts (about 31 days, up to ~10 GB/day). This lab ingests only a small amount, so you stay
 > inside the free allowance. Still delete everything when done (docs/09).

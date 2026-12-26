@@ -1,18 +1,17 @@
 # Screenshots
 
-Drop your own screenshots here as you build the lab. These are your portfolio evidence, a
-recruiter looks at these first. Suggested shots (name them so they sort in order):
+Evidence from my run of the lab (Dec 25-26, 2026). Personal details (email, subscription ID)
+are blacked out.
 
-- `01-vm-created.png` - the VM overview blade with its public IP.
-- `02-nsg-allow-all.png` - the inbound rule allowing all traffic.
-- `03-firewall-off.png` - Windows Defender Firewall set to Off on all profiles.
-- `04-sentinel-enabled.png` - Microsoft Sentinel on your workspace.
-- `05-ama-connector.png` - the Windows Security Events via AMA connector / DCR with the VM attached.
-- `06-failed-logons-kql.png` - the Logs blade showing 4625 results.
-- `07-watchlist-geoip.png` - the `geoip` watchlist imported.
-- `08-attack-map.png` - the finished world attack map (the money shot).
-- `09-by-country.png` - the failed-logons-by-country chart.
-
-Then add the best one (the map) to the main `README.md` and write a couple of sentences of
-findings: how many attempts, how many countries, the top source countries, and which
-usernames were sprayed most.
+| File | Shows |
+|---|---|
+| `01-vm-created.png` | The honeypot VM overview with its public IP |
+| `02-nsg-allow-all.png` | The NSG inbound rule allowing all traffic |
+| `03-firewall-off.png` | Windows Defender Firewall off on all profiles (Run Command output) |
+| `04-sentinel-enabled.png` | Microsoft Sentinel on the `law-sentinel-lab` workspace |
+| `05-ama-connector.png` | The Security Events data collection rule with the VM attached |
+| `06-failed-logons-kql.png` | Event 4625 failed logons returned by KQL |
+| `06b-failed-logons-geo-enriched.png` | The same failed logons enriched with city and country |
+| `07-watchlist-geoip.png` | The `geoip` watchlist (search key `network`) |
+| `08-attack-map.png` | The attack-map workbook |
+| `09-by-country.png` | Failed logons by country |

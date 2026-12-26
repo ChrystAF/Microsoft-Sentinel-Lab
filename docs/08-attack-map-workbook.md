@@ -18,6 +18,10 @@ attack-map query and draws the world map. The file is
   failed logons from that spot.
 - A **bar chart** of failed logons by country underneath.
 
+![Honeypot attack map showing Lagos and Ashburn](../screenshots/08-attack-map.png)
+
+![Failed logons by country: Nigeria 1, United States 1](../screenshots/09-by-country.png)
+
 If the map is empty:
 - Confirm the **watchlist alias is exactly `geoip`** and its search key is `network`.
 - Confirm you actually have 4625 events: run `SecurityEvent | where EventID == 4625 | count`.

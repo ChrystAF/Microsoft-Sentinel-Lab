@@ -27,6 +27,12 @@ end, which is what makes a honeypot safe.)
 5. Leave the rest default. **Review + create** -> **Create**.
 6. When it finishes, open the VM blade and note its **Public IP address**.
 
+![Honeypot VM overview with its public IP](../screenshots/01-vm-created.png)
+
+> **In my run:** B1s/B2s were restricted for my subscription in East US, so I used
+> **Standard_F1als_v7** (1 vCPU, 2 GB, about $0.08/hour with the Windows license) and the
+> **Windows Server 2022 Datacenter Azure Edition** image. The VM was named `corp-honeypot`.
+
 ## Log in once to confirm it works
 1. VM blade -> **Connect** -> **RDP** -> **Download RDP File**, open it, and sign in as
    `labadmin` with your password.

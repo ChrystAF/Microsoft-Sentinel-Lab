@@ -23,6 +23,8 @@ the Windows firewall inside the VM so it responds to every probe.
 3. Save. The VM is now reachable on every port from anywhere. This is what lets scanners and
    brute-forcers reach RDP (3389).
 
+![NSG inbound rule allowing all traffic at priority 100](../screenshots/02-nsg-allow-all.png)
+
 ## 3b. Turn off the Windows firewall inside the VM
 1. RDP into the VM as `labadmin`.
 2. Open **Run** (Win+R), type `wf.msc`, Enter (Windows Defender Firewall with Advanced Security).
@@ -35,6 +37,11 @@ the Windows firewall inside the VM so it responds to every probe.
      ```
 5. Now the VM answers pings and connection attempts on all ports, so attackers' tooling sees
    it as a live, exposed host.
+
+![All three Windows Firewall profiles set to Enabled = False](../screenshots/03-firewall-off.png)
+
+> **In my run:** I ran the PowerShell command above through Azure **Run Command** instead of
+> RDP. The screenshot is that command's real output from the VM.
 
 ## Confirm it is exposed
 From your own machine you can test that it responds (for example `ping <public-ip>`). Within

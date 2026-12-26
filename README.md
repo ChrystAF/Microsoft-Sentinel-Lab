@@ -6,6 +6,8 @@ hammer it with failed RDP logons. Those logs are shipped into Microsoft Sentinel
 cloud SIEM), hunted with KQL, enriched with a GeoIP watchlist, and plotted on a live
 **global attack map**.
 
+![Honeypot attack map in Microsoft Sentinel](screenshots/08-attack-map.png)
+
 > [!IMPORTANT]
 > **This lab can be done for $0, but Azure is a paid cloud.** Follow
 > [docs/01-cost-safety-and-free-setup.md](docs/01-cost-safety-and-free-setup.md) first, and
@@ -66,15 +68,37 @@ flowchart LR
 - `kql/` - every KQL query used (failed logons, geo-enrichment, the map query, bonus hunts).
 - `watchlist/` - how to get `geoip-summarized.csv` for free, plus a tiny sample showing the format.
 - `workbook/attack-map-workbook.json` - the Sentinel Workbook (import it to get the map).
-- `screenshots/` - drop your own screenshots here as you go (this is your portfolio evidence).
+- `screenshots/` - evidence from my run, one per step.
 
-## Results (fill in with your own run)
+## Results from my run
 
-After a few hours exposed, the honeypot typically logs **thousands** of failed logons from
-**dozens of countries**, sprayed against common usernames (`administrator`, `admin`, `test`,
-`user`). Add your attack-map screenshot and a short findings write-up here, that is what a
-recruiter wants to see.
+The honeypot (`corp-honeypot`, Windows Server 2022, East US) was exposed for about **10 hours**
+on Dec 25-26, 2026. Sentinel caught **2 real brute-force attempts from 2 IPs in 2 countries**:
+
+| Time (UTC) | Account tried | Source IP | Location |
+|---|---|---|---|
+| 2026-12-26 06:18 | `guest` | 165.154.10.250 | Lagos, Nigeria |
+| 2026-12-26 08:04 | `administrator` | 34.234.77.121 | Ashburn, United States |
+
+Both were network logons (LogonType 3) against RDP, guessing default Windows account names.
+The volume was far lower than the "thousands" these labs often report, likely because it ran
+on Christmas night with a short window. Everything was deleted right after the screenshots,
+and the whole run cost well under $1.
+
+| Step | Evidence |
+|---|---|
+| VM deployed | ![](screenshots/01-vm-created.png) |
+| NSG open to all inbound | ![](screenshots/02-nsg-allow-all.png) |
+| Windows Firewall off | ![](screenshots/03-firewall-off.png) |
+| Sentinel enabled | ![](screenshots/04-sentinel-enabled.png) |
+| Security events via AMA + DCR | ![](screenshots/05-ama-connector.png) |
+| Failed logons (KQL) | ![](screenshots/06-failed-logons-kql.png) |
+| Geo-enriched failed logons | ![](screenshots/06b-failed-logons-geo-enriched.png) |
+| GeoIP watchlist | ![](screenshots/07-watchlist-geoip.png) |
+| Attack map | ![](screenshots/08-attack-map.png) |
+| Failed logons by country | ![](screenshots/09-by-country.png) |
 
 ## Credits
-Based on Josh Madakor's tutorial (link above). GeoIP data from MaxMind GeoLite2 / the
-tutorial's provided `geoip-summarized.csv`. All reproduction work and documentation here is my own.
+Based on Josh Madakor's Microsoft Sentinel home-lab tutorial. IP geolocation by
+[DB-IP](https://db-ip.com) (City Lite, CC BY 4.0). All reproduction work and documentation
+here is my own.

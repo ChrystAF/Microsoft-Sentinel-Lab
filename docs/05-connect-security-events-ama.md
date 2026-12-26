@@ -21,6 +21,8 @@ Collection Rule (DCR)**, set up through the **Windows Security Events via AMA** 
    failures, is collected).
 6. **Review + Create** -> **Create**.
 
+![Data collection rule with the honeypot VM attached](../screenshots/05-ama-connector.png)
+
 ## 5c. Wait for data, then confirm it is flowing
 The agent needs a few minutes to deploy and start sending. Then check in **Logs**:
 

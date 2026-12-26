@@ -39,6 +39,12 @@ network,geoname_id,latitude,longitude,cityname,countryname
    - **Search key**: select **`network`**.
 4. **Review + Create**. Large files take a few minutes to import.
 
+![The geoip watchlist in Sentinel with search key network](../screenshots/07-watchlist-geoip.png)
+
+> **In my run:** I built the watchlist from the free **DB-IP City Lite** database (CC BY 4.0),
+> keeping only the IP ranges that actually attacked the honeypot. That kept the upload tiny
+> (2 rows) while using the same six columns.
+
 ## 7c. Enrich the failed logons with location
 Now join the events to the watchlist with the `ipv4_lookup` plugin (it matches each
 `IpAddress` to the CIDR in the `network` column). Query file:
@@ -55,5 +61,7 @@ SecurityEvent
 
 Every failed logon now carries a city and country. That is the dataset the attack-map
 workbook plots.
+
+![Failed logons enriched with city, country and coordinates](../screenshots/06b-failed-logons-geo-enriched.png)
 
 Next: [8. Build the attack-map workbook](08-attack-map-workbook.md)

@@ -16,6 +16,11 @@ SecurityEvent
 `IpAddress` is who tried; `Account` is the username they guessed. On an exposed RDP host you
 will see usernames like `administrator`, `admin`, `test`, `user`, `sql` sprayed from many IPs.
 
+![Failed logon (4625) results from the honeypot](../screenshots/06-failed-logons-kql.png)
+
+> **In my run:** two real failed logons from two different public IPs: `administrator` from
+> `34.234.77.121` and `guest` from `165.154.10.250`. Both are LogonType 3 (network logon over RDP).
+
 ## Count attempts per attacker IP (find the noisiest sources)
 ```kusto
 SecurityEvent
