@@ -6,11 +6,6 @@ hammer it with failed RDP logons. Those logs are shipped into Microsoft Sentinel
 cloud SIEM), hunted with KQL, enriched with a GeoIP watchlist, and plotted on a live
 **global attack map**.
 
-> Built by following the YouTube tutorial **"Cyber Home Lab from ZERO and Catch Attackers!
-> Free, Easy, and REAL (Microsoft Sentinel 2025)"** by Josh Madakor
-> (https://www.youtube.com/watch?v=g5JL2RIbThM). This repo is my reproduction: the steps,
-> queries, watchlist, and workbook needed to build it, plus notes and cost-safety guidance.
-
 > [!IMPORTANT]
 > **This lab can be done for $0, but Azure is a paid cloud.** Follow
 > [docs/01-cost-safety-and-free-setup.md](docs/01-cost-safety-and-free-setup.md) first, and
