@@ -2,8 +2,9 @@
 
 The docs walk through the portal clicks the tutorial uses. For my run I built the same
 lab from the command line instead, so it could be torn down fast and cheaply. This folder
-holds exactly what I ran. The screenshots in [`../screenshots`](../screenshots) come from
-this deployment.
+holds the files and commands I ran. The numbered screenshots (`01` to `09`) in
+[`../screenshots`](../screenshots) come from this deployment; the `setup-` ones are from my
+earlier start in the portal.
 
 | File | What it is |
 |---|---|

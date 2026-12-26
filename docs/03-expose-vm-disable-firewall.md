@@ -4,7 +4,7 @@ To catch attackers, the honeypot has to be findable and has to answer them. Two 
 that: open the cloud firewall (Network Security Group) to all inbound traffic, and turn off
 the Windows firewall inside the VM so it responds to every probe.
 
-> This is intentionally insecure, which is the entire point of a honeypot. Only ever do this
+> This is intentionally insecure, because a honeypot has to be easy to attack. Only ever do this
 > to a throwaway VM that holds nothing and that you will delete. Never do it to a real machine.
 
 ## 3a. Open the Network Security Group (NSG) to all inbound
@@ -20,8 +20,8 @@ the Windows firewall inside the VM so it responds to every probe.
    - **Action**: `Allow`
    - **Priority**: a low number like `100` (so it wins)
    - **Name**: `DANGER_AllowAnyCustomAnyInbound`
-3. Save. The VM is now reachable on every port from anywhere. This is what lets scanners and
-   brute-forcers reach RDP (3389).
+3. Save. The VM is now reachable on every port from anywhere, so scanners and brute-forcers can
+   reach RDP (3389).
 
 ![NSG inbound rule allowing all traffic at priority 100](../screenshots/02-nsg-allow-all.png)
 
@@ -64,6 +64,6 @@ place instead of logging into each VM.
 From your own machine you can test that it responds (for example `ping <public-ip>`). Within
 a short time (minutes to a couple of hours) automated scanners on the internet will begin
 trying to log in over RDP. Those attempts become **Event ID 4625** (failed logon) entries in
-the VM's Security log, which is exactly what we are about to collect.
+the VM's Security log, and the next steps collect them.
 
 Next: [4. Log Analytics Workspace and Microsoft Sentinel](04-log-analytics-and-sentinel.md)

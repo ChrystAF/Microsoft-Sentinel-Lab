@@ -47,7 +47,7 @@ When you create the VM below, put it in this resource group and this virtual net
    - **Region**: the same region as the resource group and virtual network.
    - **Image**: **Windows Server 2022 Datacenter: Azure Edition** (what I used), or Windows 10/11.
      Any Windows image works.
-   - **Size**: choose a small, cheap size - **B1s** or **B2s**. Click "See all sizes" if it
+   - **Size**: choose a small, cheap size such as **B1s** or **B2s**. Click "See all sizes" if it
      is not listed. (B2s is a bit snappier over RDP; B1s is in the free tier.)
    - **Administrator account**: username `labadmin`, and a strong password you control.
      > Use a strong password here. This account is real; only the lab's *monitoring* is the

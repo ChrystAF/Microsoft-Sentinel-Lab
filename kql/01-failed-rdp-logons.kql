@@ -1,5 +1,5 @@
 // =====================================================================
-// Failed logons (Event 4625) on the honeypot - core detection queries
+// Failed logons (Event 4625) on the honeypot: core detection queries
 // Run in: Microsoft Sentinel -> Logs
 // Table: SecurityEvent  |  Key event: 4625 (an account failed to log on)
 // =====================================================================

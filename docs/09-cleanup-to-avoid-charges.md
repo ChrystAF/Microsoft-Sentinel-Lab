@@ -3,7 +3,7 @@
 This is the most important page for keeping the lab free. When you are done (or taking a
 break), remove the resources so nothing keeps billing.
 
-## Option A - you are finished with the lab: delete the resource group
+## Option A: delete the resource group when you are finished
 Because everything was created in **one resource group** (`rg-sentinel-lab`), one delete
 removes the VM, its disks, the public IP, the network, the Log Analytics Workspace, Sentinel,
 the watchlist, and the workbook.
@@ -13,13 +13,13 @@ the watchlist, and the workbook.
 3. Type the resource group name to confirm -> **Delete**.
 4. Wait for it to finish, then refresh and confirm the group is gone.
 
-> This is irreversible, which is exactly what you want for a throwaway honeypot. Take your
+> This cannot be undone, which is fine for a throwaway honeypot. Take your
 > screenshots and notes **before** deleting.
 
 > **In my run:** I deleted `rg-sentinel-lab` right after the last screenshot (about 10 hours
 > after deploying). The run cost well under $1.
 
-## Option B - taking a break but want to keep the setup: stop the VM
+## Option B: stop the VM to take a break and keep the setup
 A **running** VM bills compute; a **stopped (deallocated)** one does not.
 
 1. Azure portal -> your VM -> **Stop**. Make sure the status reads **Stopped (deallocated)**,
@@ -36,5 +36,4 @@ A **running** VM bills compute; a **stopped (deallocated)** one does not.
 
 ## Reminder
 Never leave an internet-exposed, firewall-off VM running longer than you need. Delete it when
-the exercise is captured. The portfolio value is in your screenshots and write-up, not in
-keeping the cloud resources alive.
+you have your screenshots and notes. Those are what go in your portfolio.

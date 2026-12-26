@@ -6,9 +6,9 @@ the IP address. We can use the IP address to derive the location.
 A failed-logon event tells you the attacker's **IP address**, not where they are. A
 **Watchlist** is a lookup table you upload to Sentinel; we upload a GeoIP table that maps IP
 ranges to latitude/longitude/city/country, then join it to the 4625 events so every attacker
-gets a location. That is what makes the map possible.
+gets a location. The map needs those locations.
 
-## 7a. Get the GeoIP data (`geoip-summarized.csv`) - free
+## 7a. Get the free GeoIP data (`geoip-summarized.csv`)
 You need a CSV that maps IP network ranges to coordinates. Any of these work:
 
 - **From the tutorial (quickest, free):** download `geoip-summarized.csv` (about 54,000 rows):
@@ -24,9 +24,9 @@ example of the exact format:
 ```
 network,geoname_id,latitude,longitude,cityname,countryname
 ```
-- `network` - an IP range in CIDR form, e.g. `41.188.0.0/16` (this is the **search key**)
-- `latitude`, `longitude` - coordinates for the map
-- `cityname`, `countryname` - human-readable location
+- `network`: an IP range in CIDR form, e.g. `41.188.0.0/16` (this is the **search key**)
+- `latitude`, `longitude`: coordinates for the map
+- `cityname`, `countryname`: human-readable location
 
 > Place your real, full `geoip-summarized.csv` in the `watchlist/` folder locally, but do
 > **not** commit the full multi-megabyte file to GitHub (the repo's `.gitignore` already

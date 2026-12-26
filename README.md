@@ -1,10 +1,10 @@
 # Microsoft Sentinel Cloud SOC Lab: Honeypot Attack Map
 
 A cloud SOC home lab built on **Microsoft Azure** and **Microsoft Sentinel**. An
-internet-exposed Windows VM acts as a honeypot; real attackers from around the world
-hammer it with failed RDP logons. Those logs are shipped into Microsoft Sentinel (a
-cloud SIEM), hunted with KQL, enriched with a GeoIP watchlist, and plotted on a live
-**global attack map**.
+internet-exposed Windows VM acts as a honeypot, and attackers on the internet try to log in
+to it over RDP. Sentinel (a cloud SIEM) collects the failed logons, KQL queries find them, a
+GeoIP watchlist adds each attacker's location, and a workbook plots them on a
+**world attack map**.
 
 ![Honeypot attack map in Microsoft Sentinel](screenshots/08-attack-map.png)
 
@@ -64,12 +64,12 @@ flowchart LR
 
 ## Repo contents
 
-- `docs/` - the full step-by-step walkthrough.
-- `kql/` - every KQL query used (failed logons, geo-enrichment, the map query, bonus hunts).
-- `watchlist/` - how to get `geoip-summarized.csv` for free, plus a tiny sample showing the format.
-- `workbook/attack-map-workbook.json` - the Sentinel Workbook (import it to get the map).
-- `deploy/` - exactly how my run was built: the ARM template, the watchlist script, and the commands.
-- `screenshots/` - evidence from my run, one per step.
+- `docs/`: the full step-by-step walkthrough.
+- `kql/`: every KQL query used (failed logons, geo-enrichment, the map query, bonus hunts).
+- `watchlist/`: how to get `geoip-summarized.csv` for free, plus a tiny sample showing the format.
+- `workbook/attack-map-workbook.json`: the Sentinel Workbook (import it to get the map).
+- `deploy/`: exactly how my run was built: the ARM template, the watchlist script, and the commands.
+- `screenshots/`: evidence from my run, one per step.
 
 ## Results from my run
 

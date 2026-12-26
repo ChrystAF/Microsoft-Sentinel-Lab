@@ -1,5 +1,5 @@
 // =====================================================================
-// Attack-map query - this is the query the Sentinel Workbook runs.
+// Attack-map query. The Sentinel Workbook runs this query.
 // It counts failed logons per source and returns coordinates so the
 // map can plot and size each attacker location.
 // Requires the "geoip" watchlist (see docs/07).

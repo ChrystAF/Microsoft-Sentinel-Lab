@@ -16,7 +16,7 @@ Collection Rule (DCR)**, set up through the **Windows Security Events via AMA** 
    - **Rule name**: `dcr-windows-security-events`.
    - **Resource group**: `rg-sentinel-lab`.
 4. **Resources** tab: **+ Add resource(s)** -> select your **corp-honeypot** VM -> Apply.
-   - This is what installs the Azure Monitor Agent onto the VM automatically.
+   - Adding the VM here installs the Azure Monitor Agent on it automatically.
 5. **Collect** tab: choose **All Security Events** (so every logon event, including the 4625
    failures, is collected).
 6. **Review + Create** -> **Create**.
