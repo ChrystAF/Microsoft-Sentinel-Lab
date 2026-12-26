@@ -6,17 +6,21 @@ attack-map query and draws the world map. The file is
 
 ## Import the workbook
 1. Microsoft Sentinel -> `law-sentinel-lab` -> **Workbooks**.
-2. **+ Add workbook** (creates a blank one) -> click **Edit** -> then the
-   **Advanced Editor** button (the `</>` icon in the toolbar).
-3. Delete everything in the editor, paste the entire contents of
-   `workbook/attack-map-workbook.json`, and click **Apply**.
-4. Click **Done Editing**, then **Save** (give it a name like `Honeypot Attack Map` and pick
+2. **+ Add workbook** (creates a new one) -> click **Edit**.
+3. Delete the prepopulated elements, then **Add** -> **Add query** to add a "Query" element.
+4. Open the **Advanced Editor** (the `</>` icon), delete everything in it, paste the entire
+   contents of `workbook/attack-map-workbook.json` (the tutorial calls this file `map.json`),
+   and click **Apply**.
+5. Click **Done Editing**, then **Save** (give it a name like `Honeypot Attack Map` and pick
    `rg-sentinel-lab` / your region).
 
 > **In my run:** the ARM template in [`../deploy`](../deploy) saved this same JSON as the
 > `Honeypot Attack Map` workbook, so I skipped the paste-and-save steps.
 
 ## What you should see
+Look at three things: the **query** (the same geo-enriched 4625 query from doc 07), the **map
+settings** (latitude/longitude columns, bubble size from the failure count), and the **map**.
+
 - A **world map** with bubbles at each attacker location. Bigger / redder bubbles = more
   failed logons from that spot.
 - A **bar chart** of failed logons by country underneath.

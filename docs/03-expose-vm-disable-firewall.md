@@ -43,6 +43,23 @@ the Windows firewall inside the VM so it responds to every probe.
 > **In my run:** I ran the PowerShell command above through Azure **Run Command** instead of
 > RDP. The screenshot is that command's real output from the VM.
 
+## 3c. See a failed logon for yourself (Event Viewer)
+Before wiring up any cloud logging, look at what a failed logon looks like on the VM itself.
+
+1. From your computer, open the RDP connection and **fail 3 logins** on purpose as
+   `employee` (or any other username that does not exist).
+2. Now log in properly as `labadmin`.
+3. Open **Event Viewer** -> **Windows Logs** -> **Security**.
+4. Find the 3 failed logins as `employee`: they are **Event ID 4625** ("An account failed to
+   log on"). Each one shows the account name and the source network address you came from.
+
+This is exactly the event attackers generate. Next we ship these logs to a central log
+repository, a **Log Analytics Workspace (LAW)**, so you can see them for every machine in one
+place instead of logging into each VM.
+
+> **In my run:** I never logged in over RDP (see doc 02), so I skipped this test. Sentinel
+> captured real attackers' 4625 events instead (doc 06).
+
 ## Confirm it is exposed
 From your own machine you can test that it responds (for example `ping <public-ip>`). Within
 a short time (minutes to a couple of hours) automated scanners on the internet will begin

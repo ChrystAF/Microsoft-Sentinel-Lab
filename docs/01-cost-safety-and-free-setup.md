@@ -3,6 +3,17 @@
 The whole lab can cost **$0**, but Azure is a real cloud that *can* charge you. This page
 is how you keep it free. Do not skip it.
 
+## Get an Azure subscription
+1. Create a free Azure subscription:
+   https://azure.microsoft.com/en-us/pricing/purchase-options/azure-account
+2. If Azure does not let you create a free account, you have two options:
+   - Create a **paid (pay-as-you-go) subscription** and be careful to shut down or delete your
+     resources when you are done (this is what I did; see the rules below).
+   - Join the **Cyber Range** (https://skool.com/cyber-range), where you pay a flat fee and get
+     access to Azure, Tenable, Defender for Endpoint, courses, labs, weekly lives, and an
+     optional cyber internship.
+3. After your subscription is created, sign in at https://portal.azure.com.
+
 ## Why it can be free
 - **Azure free account**: new accounts get **$200 of credit for 30 days**, plus 12 months of
   some free services, plus always-free services. Sign up at

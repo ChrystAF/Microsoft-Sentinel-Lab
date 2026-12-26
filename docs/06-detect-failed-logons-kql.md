@@ -4,6 +4,14 @@ With logs flowing, you can hunt. Every failed sign-in on Windows is **Event ID 4
 the attacker's source IP is in the `IpAddress` column. KQL (Kusto Query Language) is how you
 search Sentinel.
 
+> **Why this matters:** querying logs is a skill you must have to work in security
+> operations. Depending on where you work you will use SQL, KQL, or SPL, but they are
+> basically the same idea: if you know one, you can easily learn the others. Microsoft and
+> Sentinel use **KQL**. You can practice it for free at https://kc7cyber.com/, or in the Cyber
+> Range (https://skool.com/cyber-range), which is a full production-like environment with
+> hundreds of users and VMs producing lots of logs, a good place to practice sifting through
+> logs and seeing what you find.
+
 Run these in **Microsoft Sentinel -> Logs**. The query files are in [`../kql`](../kql).
 
 ## All failed logons, newest first

@@ -28,6 +28,11 @@ Collection Rule (DCR)**, set up through the **Windows Security Events via AMA** 
 > `dcr-windows-security-events` collecting `Security!*` (All Security Events), and the DCR's
 > association with `corp-honeypot`. The screenshot shows the VM attached to that DCR.
 
+## 5b-2. Watch the agent get installed
+Creating the DCR installs the **Azure Monitor Agent** on the VM for you. To watch it happen,
+open the VM -> **Settings** -> **Extensions + applications**: an extension named
+`AzureMonitorWindowsAgent` appears and goes to **Provisioning succeeded**.
+
 ## 5c. Wait for data, then confirm it is flowing
 The agent needs a few minutes to deploy and start sending. Then check in **Logs**:
 
@@ -41,6 +46,13 @@ The agent needs a few minutes to deploy and start sending. Then check in **Logs*
 3. You should see rows appear. Once attackers are hitting RDP you will see **EventID 4625**
    (failed logon) climbing. If you see nothing after ~15 minutes, confirm the VM is running,
    the firewall is off, and the DCR lists the VM under Resources.
+4. Look at your own VM's failed logons (including the 3 `employee` attempts from doc 03):
+   ```kusto
+   SecurityEvent
+   | where EventID == 4625
+   ```
+
+You can now query the Log Analytics Workspace directly, and Sentinel (the SIEM) on top of it.
 
 > The logs land in the **`SecurityEvent`** table. That table name is what all the KQL in this
 > repo queries.

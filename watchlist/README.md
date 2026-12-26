@@ -22,8 +22,8 @@ network,geoname_id,latitude,longitude,cityname,countryname
 - `cityname`, `countryname` - labels shown on the map and in the by-country chart.
 
 ## Where to get the full file (all free)
-1. **Tutorial download** - Josh Madakor's video description links a ready-made
-   `geoip-summarized.csv`. Fastest option.
+1. **Tutorial download** - fastest option:
+   https://raw.githubusercontent.com/joshmadakor1/lognpacific-public/refs/heads/main/misc/geoip-summarized.csv
 2. **MaxMind GeoLite2 (free account)** - download **GeoLite2 City** in CSV, then reshape the
    blocks + locations files into the six columns above (join on `geoname_id`, keep the
    `network`, `latitude`, `longitude`, city and country names).

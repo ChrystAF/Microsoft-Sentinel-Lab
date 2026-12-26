@@ -5,6 +5,11 @@ are blacked out.
 
 | File | Shows |
 |---|---|
+| `setup-01-search-resource-groups.png` | Searching the portal for resource groups (doc 02, step 2a) |
+| `setup-02-resource-groups-empty.png` | The empty Resource groups page before creating one |
+| `setup-03-create-resource-group.png` | Creating the `RG-SOC-Lab` resource group in East US 2 |
+| `setup-04-search-virtual-network.png` | Searching the portal for virtual networks |
+| `setup-05-create-virtual-network.png` | Creating the `Vnet-SOC-Lab` virtual network |
 | `01-vm-created.png` | The honeypot VM overview with its public IP |
 | `02-nsg-allow-all.png` | The NSG inbound rule allowing all traffic |
 | `03-firewall-off.png` | Windows Defender Firewall off on all profiles (Run Command output) |

@@ -27,6 +27,9 @@ turn Sentinel on over it.
 > starts (about 31 days, up to ~10 GB/day). This lab ingests only a small amount, so you stay
 > inside the free allowance. Still delete everything when done (docs/09).
 
+Take a moment to look at the architecture: the VM produces logs, the workspace stores them,
+and Sentinel (the SIEM) sits on top of the workspace to search and visualize them.
+
 ## What you have now
 - A workspace (`law-sentinel-lab`) ready to receive logs.
 - Sentinel enabled on it, giving you Logs (KQL hunting), Watchlists, and Workbooks.

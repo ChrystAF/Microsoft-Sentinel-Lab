@@ -88,6 +88,8 @@ and the whole run cost well under $1.
 
 | Step | Evidence |
 |---|---|
+| Resource group created (portal) | ![](screenshots/setup-03-create-resource-group.png) |
+| Virtual network created (portal) | ![](screenshots/setup-05-create-virtual-network.png) |
 | VM deployed | ![](screenshots/01-vm-created.png) |
 | NSG open to all inbound | ![](screenshots/02-nsg-allow-all.png) |
 | Windows Firewall off | ![](screenshots/03-firewall-off.png) |
