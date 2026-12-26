@@ -13,6 +13,9 @@ attack-map query and draws the world map. The file is
 4. Click **Done Editing**, then **Save** (give it a name like `Honeypot Attack Map` and pick
    `rg-sentinel-lab` / your region).
 
+> **In my run:** the ARM template in [`../deploy`](../deploy) saved this same JSON as the
+> `Honeypot Attack Map` workbook, so I skipped the paste-and-save steps.
+
 ## What you should see
 - A **world map** with bubbles at each attacker location. Bigger / redder bubbles = more
   failed logons from that spot.

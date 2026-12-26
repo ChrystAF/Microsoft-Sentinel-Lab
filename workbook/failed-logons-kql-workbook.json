@@ -1,0 +1,51 @@
+{
+  "version": "Notebook/1.0",
+  "items": [
+    {
+      "type": 1,
+      "content": {
+        "json": "## Failed logons on the honeypot (Event 4625)"
+      }
+    },
+    {
+      "type": 1,
+      "content": {
+        "json": "### kql/01-failed-rdp-logons.kql\n```\nSecurityEvent\n| where EventID == 4625\n| project TimeGenerated, Account, Computer, IpAddress, LogonType, Activity\n| sort by TimeGenerated desc\n```"
+      }
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "SecurityEvent\n| where EventID == 4625\n| project TimeGenerated, Account, Computer, IpAddress, LogonType, Activity\n| sort by TimeGenerated desc",
+        "size": 0,
+        "timeContext": {
+          "durationMs": 86400000
+        },
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces"
+      }
+    },
+    {
+      "type": 1,
+      "content": {
+        "json": "### kql/02-failed-logons-geo-enriched.kql\n```\nlet GeoIPDB_FULL = _GetWatchlist(\"geoip\");\nSecurityEvent\n| where EventID == 4625\n| order by TimeGenerated desc\n| evaluate ipv4_lookup(GeoIPDB_FULL, IpAddress, network)\n| project\n    TimeGenerated,\n    Account,\n    AttackerIP = IpAddress,\n    City       = cityname,\n    Country    = countryname,\n    latitude,\n    longitude\n```"
+      }
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "let GeoIPDB_FULL = _GetWatchlist(\"geoip\");\nSecurityEvent\n| where EventID == 4625\n| order by TimeGenerated desc\n| evaluate ipv4_lookup(GeoIPDB_FULL, IpAddress, network)\n| project\n    TimeGenerated,\n    Account,\n    AttackerIP = IpAddress,\n    City       = cityname,\n    Country    = countryname,\n    latitude,\n    longitude",
+        "size": 0,
+        "timeContext": {
+          "durationMs": 86400000
+        },
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces"
+      }
+    }
+  ],
+  "fallbackResourceIds": [],
+  "$schema": "https://github.com/Microsoft/Application-Insights-Workbooks/blob/master/schema/workbook.json"
+}

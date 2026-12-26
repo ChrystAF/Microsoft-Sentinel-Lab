@@ -1,0 +1,263 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "adminPassword": {
+      "type": "securestring"
+    },
+    "workbookData": {
+      "type": "string"
+    }
+  },
+  "resources": [
+    {
+      "type": "Microsoft.Network/networkSecurityGroups",
+      "apiVersion": "2023-11-01",
+      "name": "corp-honeypot-nsg",
+      "location": "eastus",
+      "properties": {
+        "securityRules": [
+          {
+            "name": "DANGER_AllowAnyCustomAnyInbound",
+            "properties": {
+              "priority": 100,
+              "direction": "Inbound",
+              "access": "Allow",
+              "protocol": "*",
+              "sourceAddressPrefix": "*",
+              "sourcePortRange": "*",
+              "destinationAddressPrefix": "*",
+              "destinationPortRange": "*"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.Network/virtualNetworks",
+      "apiVersion": "2023-11-01",
+      "name": "vnet-soc-lab",
+      "location": "eastus",
+      "properties": {
+        "addressSpace": {
+          "addressPrefixes": [
+            "10.0.0.0/16"
+          ]
+        },
+        "subnets": [
+          {
+            "name": "default",
+            "properties": {
+              "addressPrefix": "10.0.0.0/24"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.Network/publicIPAddresses",
+      "apiVersion": "2023-11-01",
+      "name": "corp-honeypot-ip",
+      "location": "eastus",
+      "sku": {
+        "name": "Standard"
+      },
+      "properties": {
+        "publicIPAllocationMethod": "Static"
+      }
+    },
+    {
+      "type": "Microsoft.Network/networkInterfaces",
+      "apiVersion": "2023-11-01",
+      "name": "corp-honeypot-nic",
+      "location": "eastus",
+      "dependsOn": [
+        "corp-honeypot-nsg",
+        "vnet-soc-lab",
+        "corp-honeypot-ip"
+      ],
+      "properties": {
+        "networkSecurityGroup": {
+          "id": "[resourceId('Microsoft.Network/networkSecurityGroups','corp-honeypot-nsg')]"
+        },
+        "ipConfigurations": [
+          {
+            "name": "ipconfig1",
+            "properties": {
+              "subnet": {
+                "id": "[resourceId('Microsoft.Network/virtualNetworks/subnets','vnet-soc-lab','default')]"
+              },
+              "publicIPAddress": {
+                "id": "[resourceId('Microsoft.Network/publicIPAddresses','corp-honeypot-ip')]"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.Compute/virtualMachines",
+      "apiVersion": "2024-03-01",
+      "name": "corp-honeypot",
+      "location": "eastus",
+      "identity": {
+        "type": "SystemAssigned"
+      },
+      "dependsOn": [
+        "corp-honeypot-nic"
+      ],
+      "properties": {
+        "hardwareProfile": {
+          "vmSize": "Standard_F1als_v7"
+        },
+        "osProfile": {
+          "computerName": "corp-honeypot",
+          "adminUsername": "labadmin",
+          "adminPassword": "[parameters('adminPassword')]"
+        },
+        "storageProfile": {
+          "diskControllerType": "NVMe",
+          "imageReference": {
+            "publisher": "MicrosoftWindowsServer",
+            "offer": "WindowsServer",
+            "sku": "2022-datacenter-azure-edition-smalldisk",
+            "version": "latest"
+          },
+          "osDisk": {
+            "createOption": "FromImage",
+            "deleteOption": "Delete",
+            "managedDisk": {
+              "storageAccountType": "StandardSSD_LRS"
+            }
+          }
+        },
+        "networkProfile": {
+          "networkInterfaces": [
+            {
+              "id": "[resourceId('Microsoft.Network/networkInterfaces','corp-honeypot-nic')]"
+            }
+          ]
+        },
+        "diagnosticsProfile": {
+          "bootDiagnostics": {
+            "enabled": true
+          }
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Compute/virtualMachines/runCommands",
+      "apiVersion": "2024-03-01",
+      "name": "corp-honeypot/disable-firewall",
+      "location": "eastus",
+      "dependsOn": [
+        "corp-honeypot"
+      ],
+      "properties": {
+        "source": {
+          "script": "Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled False; auditpol /set /subcategory:\"Logon\" /success:enable /failure:enable; Get-NetFirewallProfile | Format-Table Name,Enabled -AutoSize | Out-String"
+        },
+        "timeoutInSeconds": 300
+      }
+    },
+    {
+      "type": "Microsoft.Compute/virtualMachines/extensions",
+      "apiVersion": "2024-03-01",
+      "name": "corp-honeypot/AzureMonitorWindowsAgent",
+      "location": "eastus",
+      "dependsOn": [
+        "corp-honeypot",
+        "[resourceId('Microsoft.Compute/virtualMachines/runCommands','corp-honeypot','disable-firewall')]"
+      ],
+      "properties": {
+        "publisher": "Microsoft.Azure.Monitor",
+        "type": "AzureMonitorWindowsAgent",
+        "typeHandlerVersion": "1.0",
+        "autoUpgradeMinorVersion": true,
+        "enableAutomaticUpgrade": true
+      }
+    },
+    {
+      "type": "Microsoft.SecurityInsights/onboardingStates",
+      "apiVersion": "2024-03-01",
+      "scope": "Microsoft.OperationalInsights/workspaces/law-sentinel-lab",
+      "name": "default",
+      "properties": {}
+    },
+    {
+      "type": "Microsoft.Insights/dataCollectionRules",
+      "apiVersion": "2022-06-01",
+      "name": "dcr-windows-security-events",
+      "location": "eastus",
+      "kind": "Windows",
+      "properties": {
+        "dataSources": {
+          "windowsEventLogs": [
+            {
+              "name": "allSecurityEvents",
+              "streams": [
+                "Microsoft-SecurityEvent"
+              ],
+              "xPathQueries": [
+                "Security!*"
+              ]
+            }
+          ]
+        },
+        "destinations": {
+          "logAnalytics": [
+            {
+              "name": "law",
+              "workspaceResourceId": "[resourceId('Microsoft.OperationalInsights/workspaces','law-sentinel-lab')]"
+            }
+          ]
+        },
+        "dataFlows": [
+          {
+            "streams": [
+              "Microsoft-SecurityEvent"
+            ],
+            "destinations": [
+              "law"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.Insights/dataCollectionRuleAssociations",
+      "apiVersion": "2022-06-01",
+      "scope": "Microsoft.Compute/virtualMachines/corp-honeypot",
+      "name": "dcr-windows-security-events-assoc",
+      "dependsOn": [
+        "corp-honeypot",
+        "dcr-windows-security-events"
+      ],
+      "properties": {
+        "dataCollectionRuleId": "[resourceId('Microsoft.Insights/dataCollectionRules','dcr-windows-security-events')]"
+      }
+    },
+    {
+      "type": "Microsoft.Insights/workbooks",
+      "apiVersion": "2023-06-01",
+      "name": "[guid(resourceGroup().id, 'attack-map')]",
+      "location": "eastus",
+      "kind": "shared",
+      "dependsOn": [
+        "[extensionResourceId(resourceId('Microsoft.OperationalInsights/workspaces','law-sentinel-lab'), 'Microsoft.SecurityInsights/onboardingStates', 'default')]"
+      ],
+      "properties": {
+        "displayName": "Honeypot Attack Map",
+        "category": "sentinel",
+        "sourceId": "[resourceId('Microsoft.OperationalInsights/workspaces','law-sentinel-lab')]",
+        "serializedData": "[parameters('workbookData')]"
+      }
+    }
+  ],
+  "outputs": {
+    "publicIp": {
+      "type": "string",
+      "value": "[reference(resourceId('Microsoft.Network/publicIPAddresses','corp-honeypot-ip')).ipAddress]"
+    }
+  }
+}

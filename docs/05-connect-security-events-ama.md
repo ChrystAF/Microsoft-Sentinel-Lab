@@ -15,13 +15,18 @@ Collection Rule (DCR)**, set up through the **Windows Security Events via AMA** 
 3. Click **+ Create data collection rule**.
    - **Rule name**: `dcr-windows-security-events`.
    - **Resource group**: `rg-sentinel-lab`.
-4. **Resources** tab: **+ Add resource(s)** -> select your **honeypot-vm** -> Apply.
+4. **Resources** tab: **+ Add resource(s)** -> select your **corp-honeypot** VM -> Apply.
    - This is what installs the Azure Monitor Agent onto the VM automatically.
 5. **Collect** tab: choose **All Security Events** (so every logon event, including the 4625
    failures, is collected).
 6. **Review + Create** -> **Create**.
 
 ![Data collection rule with the honeypot VM attached](../screenshots/05-ama-connector.png)
+
+> **In my run:** the ARM template in [`../deploy`](../deploy) created the same pieces the
+> connector page creates: the Azure Monitor Agent extension, the DCR
+> `dcr-windows-security-events` collecting `Security!*` (All Security Events), and the DCR's
+> association with `corp-honeypot`. The screenshot shows the VM attached to that DCR.
 
 ## 5c. Wait for data, then confirm it is flowing
 The agent needs a few minutes to deploy and start sending. Then check in **Logs**:

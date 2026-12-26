@@ -35,10 +35,10 @@ flowchart LR
         A[Attackers worldwide]
     end
     subgraph azure [Microsoft Azure]
-        VM[Windows 10 VM<br/>honeypot<br/>RDP exposed, firewall off]
+        VM[Windows Server VM<br/>corp-honeypot<br/>RDP exposed, firewall off]
         LAW[(Log Analytics<br/>Workspace)]
         SEN[Microsoft Sentinel<br/>cloud SIEM]
-        WL[GeoIP Watchlist<br/>geoip-summarized.csv]
+        WL[GeoIP Watchlist<br/>geoip]
         WB[Attack Map<br/>Workbook]
     end
     A -- failed RDP logons --> VM
@@ -53,7 +53,7 @@ flowchart LR
 | # | Step | Guide |
 |---|------|-------|
 | 1 | Create a free Azure account and lock in cost safety | [docs/01](docs/01-cost-safety-and-free-setup.md) |
-| 2 | Deploy the Windows 10 honeypot VM | [docs/02](docs/02-create-honeypot-vm.md) |
+| 2 | Deploy the Windows honeypot VM | [docs/02](docs/02-create-honeypot-vm.md) |
 | 3 | Expose it to the internet and disable the Windows firewall | [docs/03](docs/03-expose-vm-disable-firewall.md) |
 | 4 | Create the Log Analytics Workspace and enable Microsoft Sentinel | [docs/04](docs/04-log-analytics-and-sentinel.md) |
 | 5 | Connect Windows Security Events (Azure Monitor Agent + DCR) | [docs/05](docs/05-connect-security-events-ama.md) |
@@ -68,6 +68,7 @@ flowchart LR
 - `kql/` - every KQL query used (failed logons, geo-enrichment, the map query, bonus hunts).
 - `watchlist/` - how to get `geoip-summarized.csv` for free, plus a tiny sample showing the format.
 - `workbook/attack-map-workbook.json` - the Sentinel Workbook (import it to get the map).
+- `deploy/` - exactly how my run was built: the ARM template, the watchlist script, and the commands.
 - `screenshots/` - evidence from my run, one per step.
 
 ## Results from my run

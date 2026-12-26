@@ -16,6 +16,9 @@ the watchlist, and the workbook.
 > This is irreversible, which is exactly what you want for a throwaway honeypot. Take your
 > screenshots and notes **before** deleting.
 
+> **In my run:** I deleted `rg-sentinel-lab` right after the last screenshot (about 10 hours
+> after deploying). The run cost well under $1.
+
 ## Option B - taking a break but want to keep the setup: stop the VM
 A **running** VM bills compute; a **stopped (deallocated)** one does not.
 

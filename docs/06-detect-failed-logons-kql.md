@@ -18,8 +18,11 @@ will see usernames like `administrator`, `admin`, `test`, `user`, `sql` sprayed 
 
 ![Failed logon (4625) results from the honeypot](../screenshots/06-failed-logons-kql.png)
 
-> **In my run:** two real failed logons from two different public IPs: `administrator` from
-> `34.234.77.121` and `guest` from `165.154.10.250`. Both are LogonType 3 (network logon over RDP).
+> **In my run:** the Logs blade would not open from a link, so I ran this exact query (and the
+> geo-enriched one in doc 07) in a small workbook,
+> [`../workbook/failed-logons-kql-workbook.json`](../workbook/failed-logons-kql-workbook.json),
+> against the same workspace. It found two real failed logons from two different public IPs:
+> `administrator` from `34.234.77.121` and `guest` from `165.154.10.250`. Both are LogonType 3 (network logon over RDP).
 
 ## Count attempts per attacker IP (find the noisiest sources)
 ```kusto

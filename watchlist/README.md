@@ -7,6 +7,8 @@ full setup; this folder holds the format reference.
 ## Files
 - **`geoip-sample.csv`** - a tiny 8-row sample that shows the exact column format. This is
   **not** enough for a real map; it only documents the schema.
+- **`geoip-my-run.csv`** - the 2-row watchlist from my run (DB-IP City Lite, CC BY 4.0), built by
+  [`../deploy/build_watchlist.py`](../deploy/build_watchlist.py) from only the IPs that attacked.
 - **`geoip-summarized.csv`** - the full file (~54,000 rows). **You provide this.** It is not
   committed here because it is multi-megabyte (the repo `.gitignore` excludes it).
 

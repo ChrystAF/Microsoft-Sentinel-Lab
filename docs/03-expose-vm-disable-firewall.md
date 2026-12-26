@@ -19,7 +19,7 @@ the Windows firewall inside the VM so it responds to every probe.
    - **Protocol**: `Any`
    - **Action**: `Allow`
    - **Priority**: a low number like `100` (so it wins)
-   - **Name**: `DANGER-Allow-All-Inbound`
+   - **Name**: `DANGER_AllowAnyCustomAnyInbound`
 3. Save. The VM is now reachable on every port from anywhere. This is what lets scanners and
    brute-forcers reach RDP (3389).
 

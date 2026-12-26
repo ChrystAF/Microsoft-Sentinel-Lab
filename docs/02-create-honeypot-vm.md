@@ -1,4 +1,4 @@
-# 2. Deploy the Windows 10 honeypot VM
+# 2. Deploy the Windows honeypot VM
 
 The honeypot is an ordinary Windows VM in Azure. We will deliberately make it easy to reach
 so attackers find it and try to log in. (It holds nothing valuable and gets deleted at the
@@ -9,10 +9,10 @@ end, which is what makes a honeypot safe.)
 2. **Basics** tab:
    - **Subscription**: your free subscription.
    - **Resource group**: **Create new** -> `rg-sentinel-lab` (everything goes here so cleanup is one delete).
-   - **Virtual machine name**: `honeypot-vm`.
+   - **Virtual machine name**: `corp-honeypot`.
    - **Region**: pick one near you (for example East US).
-   - **Image**: **Windows 10** (or Windows 11 / Windows Server 2022 - any works). A client
-     Windows image keeps it simple.
+   - **Image**: **Windows Server 2022 Datacenter: Azure Edition** (what I used), or Windows 10/11.
+     Any Windows image works.
    - **Size**: choose a small, cheap size - **B1s** or **B2s**. Click "See all sizes" if it
      is not listed. (B2s is a bit snappier over RDP; B1s is in the free tier.)
    - **Administrator account**: username `labadmin`, and a strong password you control.
@@ -31,7 +31,8 @@ end, which is what makes a honeypot safe.)
 
 > **In my run:** B1s/B2s were restricted for my subscription in East US, so I used
 > **Standard_F1als_v7** (1 vCPU, 2 GB, about $0.08/hour with the Windows license) and the
-> **Windows Server 2022 Datacenter Azure Edition** image. The VM was named `corp-honeypot`.
+> **Windows Server 2022 Datacenter Azure Edition** image. The VM was named `corp-honeypot` and was created from the ARM template in
+> [`../deploy`](../deploy) instead of the portal wizard, so I skipped the RDP login below.
 
 ## Log in once to confirm it works
 1. VM blade -> **Connect** -> **RDP** -> **Download RDP File**, open it, and sign in as

@@ -43,7 +43,9 @@ network,geoname_id,latitude,longitude,cityname,countryname
 
 > **In my run:** I built the watchlist from the free **DB-IP City Lite** database (CC BY 4.0),
 > keeping only the IP ranges that actually attacked the honeypot. That kept the upload tiny
-> (2 rows) while using the same six columns.
+> (2 rows) while using the same six columns. The script is
+> [`../deploy/build_watchlist.py`](../deploy/build_watchlist.py) and the exact file I uploaded is
+> [`../watchlist/geoip-my-run.csv`](../watchlist/geoip-my-run.csv).
 
 ## 7c. Enrich the failed logons with location
 Now join the events to the watchlist with the `ipv4_lookup` plugin (it matches each
